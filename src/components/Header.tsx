@@ -7,7 +7,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Menu, X } from 'lucide-react';
 
 const Header = () => {
-  const { user, signOut } = useAuth();
+  const { isAdmin, signOut } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -54,7 +54,7 @@ const Header = () => {
                 </Link>
               </Button>
             </li>
-            {user ? (
+            {isAdmin ? (
               <>
                 <li>
                   <Link
@@ -128,7 +128,7 @@ const Header = () => {
                   </Link>
                 </Button>
               </li>
-              {user ? (
+              {isAdmin ? (
                 <>
                   <li>
                     <Link
