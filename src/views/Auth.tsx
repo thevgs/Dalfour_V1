@@ -47,9 +47,13 @@ const Auth = () => {
       // The redirection will be handled by the useEffect above
       
     } catch (error: any) {
+      const message =
+        error?.message === "Email not confirmed"
+          ? "Email not confirmed. In Supabase → Auth → Users, open this user and confirm the email."
+          : error?.message || "Invalid login credentials.";
       toast({
         title: "Error",
-        description: error.message || "Invalid login credentials.",
+        description: message,
         variant: "destructive",
       });
     } finally {
