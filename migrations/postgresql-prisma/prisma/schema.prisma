@@ -1,0 +1,52 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id         String   @id @default(cuid())
+  first_name String?
+  last_name  String?
+  is_admin   Boolean? @default(false)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@map("profiles")
+}
+
+model BeautyProduct {
+  id                 String   @id @default(cuid())
+  name               String
+  description        String
+  usage_instructions String
+  image_url          String[]
+  created_at         DateTime @default(now())
+
+  // Relations
+  verification_codes VerificationCode[]
+
+  @@map("beauty_products")
+}
+
+model VerificationCode {
+  id                String   @id @default(cuid())
+  code              String   @unique
+  customer_name     String?
+  product_id        String?
+  max_validations   Int?     @default(3)
+  validation_count  Int?     @default(0)
+  status            String?  @default("Active")
+  created_at        DateTime @default(now())
+
+  // Relations
+  product BeautyProduct? @relation(fields: [product_id], references: [id])
+
+  @@map("verification_codes")
+}
