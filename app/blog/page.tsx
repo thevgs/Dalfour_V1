@@ -6,9 +6,15 @@ import { createClient } from "@/lib/supabase/server";
 import { BlogPost } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "Blog",
-  description: "Skincare tips, product guides, and news from St. Dalfour.",
+  title: "Skincare Blog | Tips, Routines & Product Guides",
+  description:
+    "Read St. Dalfour skincare tips, authenticity checks, and daily routines for radiant skin in the UAE.",
   alternates: { canonical: "/blog" },
+  openGraph: {
+    title: "St. Dalfour Skincare Blog",
+    description:
+      "Authenticity guides, routines, and product tips from St. Dalfour.",
+  },
 };
 
 export const revalidate = 60;

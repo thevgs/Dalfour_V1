@@ -63,16 +63,33 @@ export default async function BlogPostPage({ params }: Props) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    headline: blog.title,
-    description: blog.excerpt || undefined,
-    image: blog.cover_image || undefined,
+    headline: blog.meta_title || blog.title,
+    description:
+      blog.meta_description || blog.excerpt || blog.content.slice(0, 160),
+    image: blog.cover_image
+      ? [blog.cover_image.startsWith("http")
+          ? blog.cover_image
+          : absoluteUrl(blog.cover_image)]
+      : undefined,
     datePublished: blog.published_at || blog.created_at,
     dateModified: blog.updated_at,
     author: {
       "@type": "Organization",
       name: "St. Dalfour",
+      url: absoluteUrl("/"),
     },
-    mainEntityOfPage: absoluteUrl(`/blog/${blog.slug}`),
+    publisher: {
+      "@type": "Organization",
+      name: "St. Dalfour",
+      logo: {
+        "@type": "ImageObject",
+        url: absoluteUrl("/st.dalfour-logo.png"),
+      },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": absoluteUrl(`/blog/${blog.slug}`),
+    },
   };
 
   return (
@@ -102,7 +119,9 @@ export default async function BlogPostPage({ params }: Props) {
         {blog.cover_image ? (
           <img
             src={blog.cover_image}
-            alt={blog.title}
+            alt={`${blog.title} — St. Dalfour skincare guide`}
+            width={1200}
+            height={640}
             className="w-full h-64 md:h-80 object-cover rounded-2xl mb-10"
           />
         ) : null}
