@@ -9,6 +9,7 @@ export async function updateSession(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
+  // Avoid crashing the whole site when host env vars are not configured yet.
   if (!url || !anonKey) {
     return supabaseResponse;
   }
