@@ -1,22 +1,27 @@
 "use client";
 
-import React, { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { useAuth } from '@/contexts/AuthContext';
+import React, { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/contexts/AuthContext";
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
 }
 
 const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
-  const { user, isLoading } = useAuth();
+  const { user, isAdmin, isLoading, signOut } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
-    if (!isLoading && !user) {
-      router.replace('/auth');
+    if (isLoading) return;
+
+    if (!user || !isAdmin) {
+      if (user && !isAdmin) {
+        void signOut();
+      }
+      router.replace("/auth");
     }
-  }, [user, isLoading, router]);
+  }, [user, isAdmin, isLoading, router, signOut]);
 
   if (isLoading) {
     return (
@@ -26,7 +31,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
     );
   }
 
-  if (!user) {
+  if (!user || !isAdmin) {
     return null;
   }
 
