@@ -14,14 +14,19 @@ export const metadata: Metadata = {
 export const revalidate = 60;
 
 export default async function BlogIndexPage() {
-  const supabase = await createClient();
-  const { data } = await supabase
-    .from("blogs")
-    .select("*")
-    .eq("published", true)
-    .order("published_at", { ascending: false });
+  let blogs: BlogPost[] = [];
 
-  const blogs = (data as BlogPost[]) || [];
+  try {
+    const supabase = await createClient();
+    const { data } = await supabase
+      .from("blogs")
+      .select("*")
+      .eq("published", true)
+      .order("published_at", { ascending: false });
+    blogs = (data as BlogPost[]) || [];
+  } catch {
+    blogs = [];
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50">
