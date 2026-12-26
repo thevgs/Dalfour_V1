@@ -76,8 +76,7 @@ INSERT INTO public.blogs (
   published,
   published_at,
   meta_title,
-  meta_description,
-  updated_at
+  meta_description
 ) VALUES
 (
   'How to Verify Authentic St. Dalfour Cream',
