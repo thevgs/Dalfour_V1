@@ -55,20 +55,7 @@ const Auth = () => {
 
       if (error) throw error;
 
-      const userId = data.user?.id;
-      if (!userId) {
-        throw new Error("Login failed.");
-      }
-
-      const { data: profile, error: profileError } = await supabase
-        .from("profiles")
-        .select("is_admin")
-        .eq("id", userId)
-        .maybeSingle();
-
-      if (profileError) throw profileError;
-
-      if (!profile?.is_admin) {
+      if (!isAllowedAdminEmail(data.user?.email)) {
         await supabase.auth.signOut();
         throw new Error("This account is not authorized for admin access.");
       }
@@ -76,6 +63,7 @@ const Auth = () => {
       toast({
         title: "Signed in successfully",
       });
+      router.push("/admin");
     } catch (error: any) {
       const message =
         error?.message === "Email not confirmed"

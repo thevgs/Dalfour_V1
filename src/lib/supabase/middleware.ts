@@ -52,15 +52,5 @@ export async function updateSession(request: NextRequest) {
     return redirectToAuth();
   }
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("is_admin")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (!profile?.is_admin) {
-    return redirectToAuth();
-  }
-
   return supabaseResponse;
 }

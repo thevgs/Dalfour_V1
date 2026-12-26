@@ -10,7 +10,7 @@ import React, {
 import { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
-import { isAllowedAdminEmail } from "@/lib/admin";
+import { isAdminUser } from "@/lib/admin";
 
 type AuthContextType = {
   session: Session | null;
@@ -22,23 +22,8 @@ type AuthContextType = {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-async function resolveIsAdmin(user: User | null) {
-  if (!user || !isAllowedAdminEmail(user.email)) {
-    return false;
-  }
-
-  const { data, error } = await supabase
-    .from("profiles")
-    .select("is_admin")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (error) {
-    console.error("Failed to load admin profile:", error);
-    return false;
-  }
-
-  return Boolean(data?.is_admin);
+function resolveIsAdmin(user: User | null) {
+  return isAdminUser(user);
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -58,7 +43,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const syncAuth = async (nextSession: Session | null) => {
       const nextUser = nextSession?.user ?? null;
-      const admin = await resolveIsAdmin(nextUser);
+      const admin = resolveIsAdmin(nextUser);
 
       if (cancelled) return;
 
